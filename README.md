@@ -17,7 +17,7 @@ Help learners understand difficult science and technology topics through short e
 5. Open a concept lesson and review its learning goals and key takeaway.
 6. Ask Holo Tutor a question in English, Hindi, or Telugu.
 7. Watch a related YouTube explainer.
-8. Take a personalized practice quiz.
+8. Take a randomized practice quiz.
 9. Submit the quiz and save the score in the browser.
 
 ## Main Features
@@ -79,13 +79,13 @@ Supported topic examples include:
 
 ### Study Materials
 
-`materials.html` provides a searchable and filterable resource library with Biology, STEM, and Practice categories. Each resource links to a concept lesson, quiz, or YouTube explainer.
+`materials.html` provides a searchable and filterable resource library with Biology, STEM, and Practice categories. Each resource links to a concept lesson, quiz, or YouTube explainer search.
 
-### Personalized Quizzes
+### Practice Quizzes
 
 Quiz pages support:
 
-- Topic-specific multiple-choice questions
+- Topic-specific multiple-choice questions for supported quiz topics
 - Randomized practice question order
 - Score calculation
 - Percentage result
@@ -147,7 +147,7 @@ The server must be started from the project root so all HTML, CSS, JavaScript, a
 - Preserve the spelling of `stye.css` because every page currently references that filename.
 - Concept pages use the `topic` query parameter, for example `concept.html?topic=human-heart`.
 - Quiz pages use the same `topic` query parameter, for example `quiz.html?topic=human-heart`.
-- Videos are intentionally YouTube-only in the user-facing lesson flow.
+- Video buttons open YouTube search results for Khan Academy explainers; the app does not embed or host videos in the user-facing lesson flow.
 - Authentication is a frontend demo and does not validate users against a server.
 - Holo Tutor is currently rule-based and local; connect a secure backend before using a production AI API.
 - Never expose API keys in frontend HTML or JavaScript.
@@ -164,6 +164,17 @@ When making future changes:
 5. Validate the edited HTML, CSS, and JavaScript after changes.
 6. Test the main journey: dashboard, concept page, tutor, materials, and quiz.
 7. Do not remove user data or overwrite unrelated changes.
+
+## Current Demo Status
+
+| Area | Current implementation |
+| --- | --- |
+| Concept lessons | 14 topics with descriptions, goals, and takeaways |
+| Tutor | Rule-based local responses in English, Hindi, and Telugu |
+| Quizzes | Full quiz data for Cell Structure, DNA, Human Brain, Ecosystems, Evolution, and Human Heart |
+| Other topics | Concept pages and YouTube study links with quiz fallback behavior |
+| Data persistence | Theme preference and submitted scores stored in browser `localStorage` |
+| Video source | YouTube search links for Khan Academy explainers |
 
 ## Demo Limitations
 
