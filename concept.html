@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Concept - Holo-Learn</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="stye.css" />
 </head>
 <body>
 
@@ -45,8 +45,28 @@
         <source src="" type="video/mp4">
         Your browser does not support the video tag.
       </video>
+      <div id="video-fallback" class="video-fallback" hidden>
+        <i class="fas fa-circle-play"></i>
+        <h3>Watch a clear explainer</h3>
+        <p>Open a trusted Khan Academy explainer on YouTube to continue learning.</p>
+        <a id="video-search-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          Find video lesson <i class="fas fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
     </div>
-    
+
+    <section class="lesson-overview card" aria-labelledby="lesson-overview-title">
+      <div>
+        <p class="eyebrow">Lesson guide</p>
+        <h2 id="lesson-overview-title">What you will learn</h2>
+        <p id="lesson-description">Build a clear mental model, review the key vocabulary, and check your understanding with the quiz.</p>
+      </div>
+      <div class="lesson-columns">
+        <div><h3><i class="fas fa-bullseye"></i> Learning goals</h3><ul id="lesson-goals"></ul></div>
+        <div><h3><i class="fas fa-lightbulb"></i> Key takeaway</h3><p id="lesson-takeaway"></p></div>
+      </div>
+    </section>
+
     <!-- AI Tutor Chat -->
     <div class="chat-container card">
       <h3 id="chat-title">AI Tutor</h3>
@@ -63,7 +83,7 @@
     
     <!-- Actions -->
     <div class="action-buttons">
-      <button class="btn btn-primary"  onclick="location.href='dashboard.html'">
+      <button class="btn btn-primary"  onclick="location.href='materials.html'">
         <i class="fas fa-book"></i> View Study Materials
       </button>
       <button class="btn btn-secondary" id="quiz-btn">
@@ -81,85 +101,99 @@
       title: "Cell Structure",
       description: "Learn the basics of animal and plant cells.",
       icon: "fas fa-microscope",
-      video: "videos/Cellstructure.mp4"
+      video: null
+      ,goals: ["Identify the main cell structures", "Compare plant and animal cells"], takeaway: "Cells work as organized systems, with each structure performing a specific job."
     },
     "dna": {
       title: "DNA & Genetics",
       description: "Understand DNA structure and genetics.",
       icon: "fas fa-dna",
-      video: "videos/DNAGenetics.mp4"
+      video: null
+      ,goals: ["Describe the DNA double helix", "Connect genes to inherited traits"], takeaway: "DNA stores instructions, while genes are working sections of that instruction set."
     },
     "human-brain": {
       title: "Human Brain",
       description: "Explore the brain and its functional lobes.",
       icon: "fas fa-brain",
-      video: "videos/Brain.mp4"
+      video: null
+      ,goals: ["Locate the brain's major lobes", "Connect regions to their functions"], takeaway: "Different brain regions specialize, but they work together as one coordinated system."
     },
     "ecosystem": {
       title: "Ecosystems",
       description: "Understand how organisms interact in ecosystems.",
       icon: "fas fa-leaf",
-      video: "videos/Ecosystems.mp4"
+      video: null
+      ,goals: ["Define an ecosystem", "Trace energy through a food web"], takeaway: "An ecosystem is shaped by the constant exchange of energy and matter between organisms and their environment."
     },
     "evolution": {
       title: "Evolution",
       description: "Trace the path of evolution.",
       icon: "fas fa-fish",
-      video: "videos/Evolution.mp4"
+      video: null
+      ,goals: ["Explain natural selection", "Use evidence to describe adaptation"], takeaway: "Evolution changes populations over generations when inherited traits affect survival and reproduction."
     },
     "solar-system": {
       title: "Solar System",
       description: "Planets, moons, and celestial bodies orbiting the Sun.",
       icon: "fas fa-globe",
-      video: "videos/Solarsystem.mp4"
+      video: null
+      ,goals: ["Order the planets", "Compare orbits and scale"], takeaway: "The solar system is a connected gravitational system with the Sun at its center."
     },
     "human-heart": {
       title: "Human Heart",
       description: "The organ that pumps blood throughout the body.",
       icon: "fas fa-heart",
-      video: "videos/HumanHeart.mp4"
+      video: null
+      ,goals: ["Trace blood through the four chambers", "Distinguish arteries from veins"], takeaway: "The right side oxygenates blood through the lungs; the left side delivers it to the body."
     },
     "periodic-table": {
       title: "Periodic Table",
       description: "Chart of chemical elements by their properties.",
       icon: "fas fa-flask",
-      video: "videos/PeriodicTable.mp4"
+      video: null
+      ,goals: ["Read element groups and periods", "Relate structure to properties"], takeaway: "The periodic table organizes elements so patterns in their behavior become easier to predict."
     },
     "electric-circuits": {
       title: "Electric Circuits",
       description: "Learn how current flows in a circuit.",
       icon: "fas fa-bolt",
-      video: "videos/ElectricCircuits.mp4"
+      video: null
+      ,goals: ["Identify circuit components", "Relate voltage, current, and resistance"], takeaway: "A complete circuit gives charge a path to flow, while resistance controls how much current moves."
     },
     "photosynthesis": {
       title: "Photosynthesis",
       description: "How plants convert sunlight into energy.",
       icon: "fas fa-seedling",
-      video: "videos/Photosynthesis.mp4"
+      video: null
+      ,goals: ["Describe photosynthesis inputs", "Explain how plants store energy"], takeaway: "Plants convert light energy into chemical energy, releasing oxygen as a useful byproduct."
     },
     "ai-basics": {
       title: "Artificial Intelligence Basics",
       description: "Intro to AI, ML, and decision-making.",
       icon: "fas fa-brain",
-      video: "videos/ArtificialIntelligence.mp4"
+      video: null
+      ,goals: ["Define artificial intelligence", "Distinguish data from a model"], takeaway: "AI systems use patterns in data to make predictions or decisions toward a defined goal."
     },
     "quantum-computing": {
       title: "Quantum Computing",
       description: "Learn how qubits revolutionize computing.",
       icon: "fas fa-atom",
-      video: "videos/QuantumComputing.mp4"
+      video: null
+      ,goals: ["Explain what a qubit represents", "Compare classical and quantum states"], takeaway: "Quantum computing uses controllable probability states to approach certain problems differently."
     },
     "climate-change": {
       title: "Climate Change & Environment",
       description: "Explore climate shifts and environmental science.",
       icon: "fas fa-earth-americas",
-      video: "videos/ClimateChange.mp4"
+      video: null
+      ,goals: ["Separate weather from climate", "Identify major climate drivers"], takeaway: "Climate describes long-term patterns, while climate change measures how those patterns shift over time."
     },
     "math-graphs": {
       title: "Mathematical Graphs",
       description: "Visualize equations, functions, and data.",
       icon: "fas fa-chart-line",
-      video: "videos/MathGraphs.mp4"
+      video: null
+      ,goals: ["Read axes and coordinates", "Interpret trends in a graph"], takeaway: "A graph turns relationships into a visual pattern that can be compared and explained."
     }
   };
 
@@ -179,17 +213,44 @@
   // ==== Load Video Dynamically ====
   const videoPlayer = document.getElementById("lesson-video");
   videoPlayer.querySelector("source").src = concept.video;
-  videoPlayer.load();
+  if (concept.video) {
+    videoPlayer.load();
+  } else {
+    videoPlayer.hidden = true;
+    document.getElementById("video-fallback").hidden = false;
+    document.getElementById("video-search-link").href = `https://www.youtube.com/results?search_query=Khan+Academy+${encodeURIComponent(concept.title)}`;
+  }
 
   // ==== Update AI Tutor ====
   document.getElementById("chat-title").innerText = `AI Tutor - ${concept.title}`;
   document.getElementById("chat-intro").innerText =
     `Hi! I'm your tutor. What would you like to know about ${concept.title}?`;
+  document.getElementById("lesson-overview-title").innerText = `${concept.title}: lesson guide`;
+  document.getElementById("lesson-description").innerText = concept.description;
+  document.getElementById("lesson-goals").innerHTML = concept.goals.map((goal) => `<li>${goal}</li>`).join("");
+  document.getElementById("lesson-takeaway").innerText = concept.takeaway;
 
   // ==== Quiz Button ====
   document.getElementById("quiz-btn").addEventListener("click", () => {
     window.location.href = `quiz.html?topic=${topic}`;
   });
+
+  const chatInput = document.getElementById("chat-input-field");
+  const chatMessages = document.querySelector(".chat-messages");
+  const chatButton = document.querySelector(".chat-input .btn");
+  const sendMessage = () => {
+    const question = chatInput.value.trim();
+    if (!question) return;
+    chatMessages.insertAdjacentHTML("beforeend", `<div class="message user"></div>`);
+    chatMessages.lastElementChild.textContent = question;
+    chatInput.value = "";
+    window.setTimeout(() => {
+      chatMessages.insertAdjacentHTML("beforeend", `<div class="message bot">${concept.title} is a great topic to explore. Review the lesson, then try the quiz to check your understanding.</div>`);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 350);
+  };
+  chatButton.addEventListener("click", sendMessage);
+  chatInput.addEventListener("keydown", (event) => { if (event.key === "Enter") sendMessage(); });
 
   // ==== Logout ====
   function logout() {

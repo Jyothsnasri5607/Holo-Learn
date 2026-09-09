@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz - MetaScholar</title>
+  <title>Quiz - Holo-Learn</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="stye.css" />
 </head>
 <body>
 
@@ -40,6 +40,10 @@
 
   <div class="container quiz-container">
     <h2 id="quiz-title">Quiz</h2>
+    <div class="quiz-intro card">
+      <div><p class="eyebrow">Personalized practice</p><p id="quiz-mode-text">Test your understanding, then use your score to guide your next study session.</p></div>
+      <button class="btn btn-secondary" id="refresh-quiz" type="button"><i class="fas fa-wand-magic-sparkles"></i> Generate practice</button>
+    </div>
     <div id="quiz-questions" class="quiz-questions card">
       <!-- Questions will load here -->
     </div>
@@ -101,7 +105,7 @@
     }
   };
 
-  const quiz = quizzes[topic];
+  let quiz = quizzes[topic] || quizzes.cell;
   document.getElementById("quiz-title").innerText = quiz.title;
 
   // Build Navbar dynamically
@@ -110,9 +114,10 @@
     <li><a href="#" class="active">Quiz</a></li>
   `;
 
-  // Render Questions
-  const quizContainer = document.getElementById("quiz-questions");
-  quiz.questions.forEach((q, index) => {
+  const renderQuiz = () => {
+    const quizContainer = document.getElementById("quiz-questions");
+    quizContainer.innerHTML = "";
+    quiz.questions.forEach((q, index) => {
     const questionBlock = document.createElement("div");
     questionBlock.className = "quiz-question";
     questionBlock.innerHTML = `
@@ -125,6 +130,16 @@
       `).join("")}
     `;
     quizContainer.appendChild(questionBlock);
+    });
+  };
+  renderQuiz();
+
+  document.getElementById("refresh-quiz").addEventListener("click", () => {
+    quiz = { ...quiz, questions: [...quiz.questions].sort(() => Math.random() - 0.5) };
+    document.getElementById("quiz-result").style.display = "none";
+    document.getElementById("quiz-mode-text").textContent = "A fresh practice set is ready. Focus on the concepts you find hardest.";
+    renderQuiz();
+    document.getElementById("quiz-questions").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   // Submit Function
@@ -139,12 +154,11 @@
 
     const resultBox = document.getElementById("quiz-result");
     resultBox.style.display = "block";
-    resultBox.innerHTML = `<h3>Result</h3><p>You scored ${score} out of ${quiz.questions.length}.</p>`;
+    const percentage = Math.round((score / quiz.questions.length) * 100);
+    localStorage.setItem(`holo-score-${topic}`, JSON.stringify({ score, total: quiz.questions.length, percentage }));
+    resultBox.innerHTML = `<h3>${percentage >= 70 ? "Great work" : "Keep practicing"}</h3><p>You scored ${score} out of ${quiz.questions.length} (${percentage}%).</p>`;
   }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.153.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.153.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.153.0/examples/js/controls/OrbitControls.js"></script>
 <script src="script.js"></script>
 
 </body>

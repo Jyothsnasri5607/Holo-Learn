@@ -1,86 +1,72 @@
-# 🌐 Holo-Learn  
-**AI-Powered Immersive Holographic Learning Platform**
+# Holo-Learn
 
----
+Holo-Learn is a browser-based immersive learning platform for exploring science and technology concepts through focused lessons, study materials, quizzes, and an AI-style tutor.
 
-## 📖 Overview
-**Holo-Learn** is an **AI-powered immersive learning platform** that leverages **Holographic and Augmented Reality technologies** to transform education.  
-It creates **interactive 3D learning environments** that enhance engagement, improve understanding, and provide personalized learning experiences for students, educators, and institutions.  
+## Features
 
----
+- Learner dashboard with progress, streak, quiz accuracy, and recommended lessons
+- Concept library for biology, physics, space science, mathematics, and AI
+- Study Materials page with search and topic filters
+- Concept lesson guides with learning goals and key takeaways
+- YouTube-based explainer video links for every concept
+- Multilingual tutor responses in English, Hindi, and Telugu
+- Interactive tutor chat with study plans, explanations, and quiz prompts
+- Personalized practice quiz generation with randomized questions
+- Saved quiz scores using browser local storage
+- Light/dark theme support
+- Responsive layout for desktop, tablet, and mobile
 
-## 🎯 Vision
-To bridge the gap between **theory and practical knowledge** by creating a **multi-sensory holographic ecosystem** that adapts to every learner’s pace, style, and goals.  
+## Tech Stack
 
----
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Font Awesome icons
+- YouTube learning resources
 
-## 🚀 Features
-- 🏫 **Holographic Classrooms** – 3D holograms of anatomy, chemical reactions, historical events, and more.  
-- 🤖 **AI-Powered Personalization** – Adaptive learning paths for every student.  
-- 🎮 **Gamified Learning** – AR-based quizzes, challenges, and simulations.  
-- 👥 **Collaborative Spaces** – Shared holographic labs and group discussions.  
-- 📱 **Multi-Device Support** – Works on AR/VR headsets, projectors, and mobile devices.  
-- 📊 **Real-Time Analytics** – Instant feedback and progress reports.  
-- 🌍 **Cross-Disciplinary Modules** – STEM, medicine, arts, engineering, and more.  
-- 🔗 **Institution Integration** – Assignments, assessments, and progress tracking.  
-- ☁️ **Cloud + AI Support** – Holographic libraries with dynamic updates.  
+## Run Locally
 
----
+This is a static frontend project. No package installation or backend is required.
 
-## 🏆 Impact
-- **For Students** → Simplifies complex topics, boosts retention, and provides hands-on exposure.  
-- **For Educators** → Enhances teaching, tracks progress, and reduces workload with AI.  
-- **For Institutions** → Modernizes education infrastructure and improves academic outcomes.  
-- **For Society** → Promotes global access to futuristic, inclusive education.  
+1. Open a terminal in the project folder.
+2. Start a local server:
 
----
+   ```powershell
+   python -m http.server 8000
+   ```
 
-## ⚡ Tech Stack
-- **Frontend**: HTML, CSS, JavaScript (React / Three.js for 3D & AR/VR interfaces)  
-- **Backend**: Node.js / Express.js  
-- **Database**: MongoDB / Firebase  
-- **AI/ML**: Python, TensorFlow / PyTorch  
-- **AR/VR & 3D**: Unity / WebXR / ARKit / ARCore / HoloLens SDK  
-- **Cloud & Hosting**: AWS / Google Cloud / Azure  
+3. Open [http://localhost:8000/index.html](http://localhost:8000/index.html).
 
----
+## Main Pages
 
-## 📂 Project Structure (sample)
+- `index.html` - Landing page
+- `auth.html` - Login and sign-up demo
+- `dashboard.html` - Learning dashboard and tutor chat
+- `materials.html` - Searchable study materials library
+- `concept.html?topic=human-heart` - Concept lesson view
+- `quiz.html?topic=human-heart` - Practice quiz
+- `settings.html` - Profile and preference settings
 
-Holo-Learn/
-├── client/ # Frontend code
-├── server/ # Backend APIs
-├── ai-engine/ # AI/ML personalization models
-├── assets/ # 3D holograms, AR/VR content
-├── docs/ # Documentation and planning
-└── README.md # Project overview
+## Demo Flow
 
----
+1. Open the landing page.
+2. Select **Login** or **Sign Up**.
+3. Open the dashboard.
+4. Continue the recommended Human Heart lesson.
+5. Use the tutor to ask a question in English, Hindi, or Telugu.
+6. Open the study materials or take the personalized quiz.
+7. Submit the quiz to save the score locally.
 
-## 📸 Screenshots / Demo
-_(Add images, GIFs, or demo links here once available)_  
+## Notes
 
----
+- The app is a frontend demo and uses local browser storage for theme preferences and quiz results.
+- Video lessons open YouTube search results for Khan Academy explainers.
+- The project does not currently include a production backend, database, or external AI API.
 
-## 👨‍💻 Contributors
-- [Mohammed Shahed Afrid Khan] – Project Lead / Developer    
+## Contributors
 
----
+- Mohammed Shahed Afrid Khan - Project Lead / Developer
 
-## 🤝 Contributing
-We welcome contributions!  
-1. Fork the repo  
-2. Create a new branch (`created frontend for MVP development`)  
-3. Commit your changes  
-4. Push the branch and create a Pull Request  
+## License
 
----
-
-## 📜 License
-This project is licensed under the **MIT License** – feel free to use, modify, and distribute.  
-
----
-
-## 🌟 Acknowledgements
-- OpenAI, AR/VR community, and educators shaping the future of learning.  
-- Inspiration from **next-gen education systems** and **immersive technologies**.  
+MIT License.

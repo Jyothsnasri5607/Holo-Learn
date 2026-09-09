@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Materials - Holo-Learn</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="stye.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo-container">
+          <div class="logo"><i class="fas fa-graduation-cap"></i><span>Holo-Learn</span></div>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="dashboard.html">Learn</a></li>
+          <li><a href="materials.html" class="active">Materials</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+        <div class="auth-buttons">
+          <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i> Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container materials-page">
+    <section class="materials-hero">
+      <p class="eyebrow">Your learning library</p>
+      <h1>Study smarter, not longer.</h1>
+      <p>Find a focused lesson, video, or practice quiz for the concept you want to master next.</p>
+      <div class="materials-toolbar">
+        <label class="materials-search"><i class="fas fa-search"></i><input id="materials-search" type="search" placeholder="Search topics and resources..." aria-label="Search study materials"></label>
+        <div class="materials-filters" aria-label="Filter materials">
+          <button class="material-filter active" data-filter="all">All</button>
+          <button class="material-filter" data-filter="biology">Biology</button>
+          <button class="material-filter" data-filter="stem">STEM</button>
+          <button class="material-filter" data-filter="practice">Practice</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="materials-grid" id="materials-grid" aria-live="polite">
+      <article class="material-card" data-category="biology" data-search="cell structure biology lesson">
+        <div class="material-card-icon biology"><i class="fas fa-microscope"></i></div>
+        <span class="material-type">Biology lesson</span><h2>Cell Structure</h2>
+        <p>Build a strong foundation with the parts of animal and plant cells.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="concept.html?topic=cell">Open topic</a><a class="resource-link" href="https://www.youtube.com/results?search_query=Khan+Academy+cell+structure" target="_blank" rel="noopener">Video <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+      </article>
+      <article class="material-card" data-category="biology" data-search="dna genetics biology lesson">
+        <div class="material-card-icon biology"><i class="fas fa-dna"></i></div>
+        <span class="material-type">Biology lesson</span><h2>DNA &amp; Genetics</h2>
+        <p>Understand the double helix, genes, traits, and inheritance.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="concept.html?topic=dna">Open topic</a><a class="resource-link" href="https://www.youtube.com/results?search_query=Khan+Academy+DNA+genetics" target="_blank" rel="noopener">Video <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+      </article>
+      <article class="material-card" data-category="biology" data-search="human heart biology video lesson">
+        <div class="material-card-icon biology"><i class="fas fa-heart-pulse"></i></div>
+        <span class="material-type">Video lesson</span><h2>Human Heart</h2>
+        <p>Explore blood flow, chambers, and the circulatory system.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="https://www.youtube.com/results?search_query=Khan+Academy+human+heart" target="_blank" rel="noopener">Watch on YouTube</a><a class="resource-link" href="quiz.html?topic=human-heart">Quiz <i class="fas fa-arrow-right"></i></a></div>
+      </article>
+      <article class="material-card" data-category="stem" data-search="electric circuits physics video lesson">
+        <div class="material-card-icon physics"><i class="fas fa-bolt"></i></div>
+        <span class="material-type">Physics lesson</span><h2>Electric Circuits</h2>
+        <p>Learn how current, voltage, and resistance work together.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="https://www.youtube.com/results?search_query=Khan+Academy+electric+circuits" target="_blank" rel="noopener">Watch on YouTube</a><a class="resource-link" href="concept.html?topic=electric-circuits">Study guide <i class="fas fa-arrow-right"></i></a></div>
+      </article>
+      <article class="material-card" data-category="stem" data-search="artificial intelligence computer science lesson">
+        <div class="material-card-icon technology"><i class="fas fa-brain"></i></div>
+        <span class="material-type">Technology lesson</span><h2>AI Basics</h2>
+        <p>Learn how machines use data, patterns, and decisions to solve problems.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="https://www.youtube.com/results?search_query=Khan+Academy+artificial+intelligence" target="_blank" rel="noopener">Watch on YouTube</a><a class="resource-link" href="concept.html?topic=ai-basics">Study guide <i class="fas fa-arrow-right"></i></a></div>
+      </article>
+      <article class="material-card" data-category="biology" data-search="ecosystem environment biology lesson">
+        <div class="material-card-icon biology"><i class="fas fa-leaf"></i></div>
+        <span class="material-type">Biology lesson</span><h2>Ecosystems</h2>
+        <p>See how organisms, energy, and environments influence one another.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="concept.html?topic=ecosystem">Open topic</a><a class="resource-link" href="https://www.youtube.com/results?search_query=Khan+Academy+ecosystems" target="_blank" rel="noopener">Video <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+      </article>
+      <article class="material-card" data-category="stem" data-search="solar system space physics lesson">
+        <div class="material-card-icon space"><i class="fas fa-globe"></i></div>
+        <span class="material-type">Space science</span><h2>Solar System</h2>
+        <p>Review planets, moons, orbits, and the scale of our cosmic neighborhood.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="concept.html?topic=solar-system">Open topic</a><a class="resource-link" href="https://www.youtube.com/results?search_query=Khan+Academy+solar+system" target="_blank" rel="noopener">Video <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+      </article>
+      <article class="material-card" data-category="practice" data-search="quiz test practice biology science">
+        <div class="material-card-icon practice"><i class="fas fa-clipboard-check"></i></div>
+        <span class="material-type">Practice</span><h2>Quick Revision</h2>
+        <p>Reinforce what you learned with short, focused concept quizzes.</p>
+        <div class="material-actions"><a class="btn btn-primary" href="quiz.html?topic=cell">Start quiz</a><span class="resource-note"><i class="fas fa-clock"></i> 5 min</span></div>
+      </article>
+    </section>
+    <p class="materials-empty" id="materials-empty" hidden>No materials match that search yet. Try a broader topic.</p>
+  </main>
+
+  <script>
+    const search = document.getElementById('materials-search');
+    const filters = document.querySelectorAll('.material-filter');
+    const cards = document.querySelectorAll('.material-card');
+    const emptyState = document.getElementById('materials-empty');
+    let activeFilter = 'all';
+    const renderMaterials = () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchesSearch = !query || card.dataset.search.includes(query);
+        card.hidden = !(matchesFilter && matchesSearch);
+        if (!card.hidden) visible += 1;
+      });
+      emptyState.hidden = visible > 0;
+    };
+    search.addEventListener('input', renderMaterials);
+    filters.forEach((filter) => filter.addEventListener('click', () => {
+      activeFilter = filter.dataset.filter;
+      filters.forEach((item) => item.classList.toggle('active', item === filter));
+      renderMaterials();
+    }));
+  </script>
+</body>
+</html>

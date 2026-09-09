@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard - Holo-Learn</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="stye.css" />
 </head>
 <body>
 
@@ -20,7 +20,11 @@
             <span>Holo-Learn</span>
           </div>
         </div>
-        <ul class="nav-menu"></ul>
+        <ul class="nav-menu">
+          <li><a href="dashboard.html" class="active">Learn</a></li>
+          <li><a href="materials.html">Materials</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
         <div class="auth-buttons">
           <button class="btn btn-secondary" onclick="window.location.href='settings.html'">
             <i class="fas fa-cog"></i> Settings
@@ -55,7 +59,7 @@
       </div>
 
       <div class="profile-summary card">
-        <img src="dp.jpeg" alt="Profile" class="profile-pic">
+        <div class="profile-pic" role="img" aria-label="Alex Johnson profile">AJ</div>
         <div>
           <h4>Alex Johnson</h4>
           <p>Student</p>
@@ -65,8 +69,66 @@
 
     <!-- Dashboard Content -->
     <div class="dashboard-content">
+      <section class="dashboard-welcome">
+        <div>
+          <p class="eyebrow">Your learning cockpit</p>
+          <h1>Good morning, Alex.</h1>
+          <p>Pick up where you left off or explore a new idea today.</p>
+        </div>
+        <a class="btn btn-primary" href="concept.html?topic=human-heart">
+          <i class="fas fa-play"></i> Continue learning
+        </a>
+      </section>
+
+      <div class="dashboard-stats" aria-label="Learning summary">
+        <div class="stat-item"><strong>12</strong><span>Lessons explored</span></div>
+        <div class="stat-item"><strong>65%</strong><span>Course completion</span></div>
+        <div class="stat-item"><strong>4</strong><span>Day learning streak</span></div>
+        <div class="stat-item"><strong>86%</strong><span>Quiz accuracy</span></div>
+      </div>
+
+      <section class="recommended-card">
+        <div class="recommended-icon"><i class="fas fa-heart-pulse"></i></div>
+        <div class="recommended-copy">
+          <p class="eyebrow">Recommended next</p>
+          <h2>Finish Human Heart</h2>
+          <p>You are 73% through this lesson. Watch the final chapter, then test your knowledge.</p>
+        </div>
+        <a class="btn btn-secondary" href="concept.html?topic=human-heart">Open lesson <i class="fas fa-arrow-right"></i></a>
+      </section>
+
+      <section class="study-assistant" aria-labelledby="assistant-title">
+        <div class="assistant-heading">
+          <div class="assistant-avatar"><i class="fas fa-sparkles"></i></div>
+          <div>
+            <p class="eyebrow">Your study copilot</p>
+            <h2 id="assistant-title">Ask Holo Tutor</h2>
+            <p>Get a clear explanation, a study plan, or a quick quiz prompt.</p>
+          </div>
+          <span class="assistant-status"><i class="fas fa-circle"></i> Ready</span>
+        </div>
+        <div class="assistant-messages" id="dashboard-chat-messages" aria-live="polite">
+          <div class="assistant-message bot">Hi Alex. What are you learning today?</div>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested questions">
+          <button type="button" data-prompt="Explain the human heart simply">Explain the heart</button>
+          <button type="button" data-prompt="Give me a 10 minute study plan">Make a study plan</button>
+          <button type="button" data-prompt="Quiz me on biology">Quiz me</button>
+        </div>
+        <form class="assistant-input" id="dashboard-chat-form">
+          <select id="chat-language" aria-label="Tutor language">
+            <option value="auto">Auto</option>
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+          </select>
+          <input id="dashboard-chat-input" type="text" placeholder="Ask about a concept..." autocomplete="off">
+          <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i><span>Send</span></button>
+        </form>
+      </section>
+
       <div class="dashboard-header">
-        <h2>Biology Concepts</h2>
+        <h2 id="concept-library">Explore concepts</h2>
         <div class="search-bar">
           <input 
             type="text" 
