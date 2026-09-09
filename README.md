@@ -1,8 +1,30 @@
 # Holo-Learn
 
-Holo-Learn is a browser-based AI learning assistant for students. It combines a personalized learning dashboard, concept lessons, study materials, multilingual tutoring, YouTube explainers, and practice quizzes in one lightweight static web app.
+> **Learn difficult concepts. Ask better questions. Practice with confidence.**
 
-The project is designed for a hackathon demo: a learner can choose a topic, ask the tutor for help, open a video lesson, review the key ideas, take a quiz, and see their result without needing a backend.
+Holo-Learn is a lightweight, browser-based AI learning assistant built for students and hackathon demonstrations. It turns complex science and technology topics into a guided learning journey with:
+
+- A personalized learning dashboard
+- Topic-based lessons and study materials
+- A multilingual Holo Tutor for English, Hindi, and Telugu
+- YouTube explainers for visual learning
+- Randomized practice quizzes with saved scores
+
+## Why Holo-Learn?
+
+Students often understand a topic faster when explanation, visual learning, and practice are connected in one place. Holo-Learn brings those steps together without requiring an installation, backend, or special hardware.
+
+## Quick Start
+
+```powershell
+python -m http.server 8000
+```
+
+Then open [http://localhost:8000/index.html](http://localhost:8000/index.html).
+
+## Hackathon Demo
+
+Open the dashboard, continue the Human Heart lesson, ask Holo Tutor a question, open the related YouTube explainer, and finish with the practice quiz. This demonstrates the complete learner flow in a few minutes.
 
 ## Product Goal
 
