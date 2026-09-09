@@ -1,67 +1,180 @@
 # Holo-Learn
 
-Holo-Learn is a browser-based immersive learning platform for exploring science and technology concepts through focused lessons, study materials, quizzes, and an AI-style tutor.
+Holo-Learn is a browser-based AI learning assistant for students. It combines a personalized learning dashboard, concept lessons, study materials, multilingual tutoring, YouTube explainers, and practice quizzes in one lightweight static web app.
 
-## Features
+The project is designed for a hackathon demo: a learner can choose a topic, ask the tutor for help, open a video lesson, review the key ideas, take a quiz, and see their result without needing a backend.
 
-- Learner dashboard with progress, streak, quiz accuracy, and recommended lessons
-- Concept library for biology, physics, space science, mathematics, and AI
-- Study Materials page with search and topic filters
-- Concept lesson guides with learning goals and key takeaways
-- YouTube-based explainer video links for every concept
-- Multilingual tutor responses in English, Hindi, and Telugu
-- Interactive tutor chat with study plans, explanations, and quiz prompts
-- Personalized practice quiz generation with randomized questions
-- Saved quiz scores using browser local storage
-- Light/dark theme support
-- Responsive layout for desktop, tablet, and mobile
+## Product Goal
 
-## Tech Stack
+Help learners understand difficult science and technology topics through short explanations, guided study materials, interactive tutoring, and immediate practice.
+
+## Core User Journey
+
+1. Open the landing page.
+2. Sign in through the demo authentication screen.
+3. Enter the learning dashboard.
+4. Continue the recommended lesson or search the concept library.
+5. Open a concept lesson and review its learning goals and key takeaway.
+6. Ask Holo Tutor a question in English, Hindi, or Telugu.
+7. Watch a related YouTube explainer.
+8. Take a personalized practice quiz.
+9. Submit the quiz and save the score in the browser.
+
+## Main Features
+
+### AI Study Assistant
+
+The dashboard includes Holo Tutor, a local browser-based assistant that can:
+
+- Explain the human heart, DNA, cells, and biology topics
+- Create a short study plan
+- Ask a quick revision question
+- Respond in English, Hindi, and Telugu
+- Detect Hindi and Telugu script when language is set to Auto
+- Provide a helpful fallback for unsupported questions
+
+The current tutor is a frontend demo. It uses predefined responses and does not call an external AI API.
+
+### Learning Dashboard
+
+The dashboard provides:
+
+- Personalized welcome section
+- Recommended next lesson
+- Course completion percentage
+- Lessons explored count
+- Learning streak
+- Quiz accuracy
+- Searchable concept cards
+- Light/dark theme preference
+
+### Concept Lessons
+
+Each concept page contains:
+
+- Topic description
+- Learning goals
+- Key takeaway
+- YouTube explainer button
+- Holo Tutor chat
+- Study Materials link
+- Practice Quiz link
+
+Supported topic examples include:
+
+- Cell Structure
+- DNA & Genetics
+- Human Brain
+- Ecosystems
+- Evolution
+- Solar System
+- Human Heart
+- Periodic Table
+- Electric Circuits
+- Photosynthesis
+- Artificial Intelligence Basics
+- Quantum Computing
+- Climate Change
+- Mathematical Graphs
+
+### Study Materials
+
+`materials.html` provides a searchable and filterable resource library with Biology, STEM, and Practice categories. Each resource links to a concept lesson, quiz, or YouTube explainer.
+
+### Personalized Quizzes
+
+Quiz pages support:
+
+- Topic-specific multiple-choice questions
+- Randomized practice question order
+- Score calculation
+- Percentage result
+- Encouraging result message
+- Local score storage using `localStorage`
+
+### Settings and Theme
+
+The settings page includes demo profile, preference, and security forms. The light/dark preference is shared across pages through browser `localStorage`.
+
+## Project Structure
+
+This repository intentionally uses a flat static structure. Do not move files into new folders unless the implementation is deliberately migrated.
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Landing page and product introduction |
+| `auth.html` | Demo login and sign-up forms |
+| `dashboard.html` | Main learning dashboard and Holo Tutor chat |
+| `materials.html` | Searchable study materials library |
+| `concept.html` | Dynamic concept lesson page selected by `?topic=` |
+| `quiz.html` | Dynamic topic quiz selected by `?topic=` |
+| `settings.html` | Profile, preferences, and security settings |
+| `script.js` | Shared theme, search, form, and dashboard tutor behavior |
+| `stye.css` | Shared responsive visual system and page styles |
+| `HumanHeart.mp4` | Existing project media asset |
+| `Electric Circuits.mp4` | Existing project media asset |
+| `ArtificialINtellegence.mp4` | Existing project media asset |
+
+## Technology
 
 - HTML5
 - CSS3
 - Vanilla JavaScript
-- Font Awesome icons
+- Font Awesome 6
 - YouTube learning resources
+- Browser `localStorage`
+- Python static HTTP server for local development
 
 ## Run Locally
 
-This is a static frontend project. No package installation or backend is required.
+No npm installation, build step, database, or backend is required.
 
-1. Open a terminal in the project folder.
-2. Start a local server:
+```powershell
+python -m http.server 8000
+```
 
-   ```powershell
-   python -m http.server 8000
-   ```
+Open:
 
-3. Open [http://localhost:8000/index.html](http://localhost:8000/index.html).
+```text
+http://localhost:8000/index.html
+```
 
-## Main Pages
+The server must be started from the project root so all HTML, CSS, JavaScript, and media paths resolve correctly.
 
-- `index.html` - Landing page
-- `auth.html` - Login and sign-up demo
-- `dashboard.html` - Learning dashboard and tutor chat
-- `materials.html` - Searchable study materials library
-- `concept.html?topic=human-heart` - Concept lesson view
-- `quiz.html?topic=human-heart` - Practice quiz
-- `settings.html` - Profile and preference settings
+## Important Implementation Notes
 
-## Demo Flow
+- Keep the existing flat folder structure.
+- Preserve the spelling of `stye.css` because every page currently references that filename.
+- Concept pages use the `topic` query parameter, for example `concept.html?topic=human-heart`.
+- Quiz pages use the same `topic` query parameter, for example `quiz.html?topic=human-heart`.
+- Videos are intentionally YouTube-only in the user-facing lesson flow.
+- Authentication is a frontend demo and does not validate users against a server.
+- Holo Tutor is currently rule-based and local; connect a secure backend before using a production AI API.
+- Never expose API keys in frontend HTML or JavaScript.
+- Quiz results and theme preferences are stored only in the current browser.
 
-1. Open the landing page.
-2. Select **Login** or **Sign Up**.
-3. Open the dashboard.
-4. Continue the recommended Human Heart lesson.
-5. Use the tutor to ask a question in English, Hindi, or Telugu.
-6. Open the study materials or take the personalized quiz.
-7. Submit the quiz to save the score locally.
+## Safe Extension Guide For AI Task Assistants
 
-## Notes
+When making future changes:
 
-- The app is a frontend demo and uses local browser storage for theme preferences and quiz results.
-- Video lessons open YouTube search results for Khan Academy explainers.
-- The project does not currently include a production backend, database, or external AI API.
+1. Inspect the current file before editing because this is a small static project with shared page behavior.
+2. Reuse existing classes, colors, buttons, and query-parameter patterns.
+3. Keep changes focused and avoid introducing a framework or build system unless explicitly requested.
+4. Update the relevant page and shared `stye.css` together when adding UI.
+5. Validate the edited HTML, CSS, and JavaScript after changes.
+6. Test the main journey: dashboard, concept page, tutor, materials, and quiz.
+7. Do not remove user data or overwrite unrelated changes.
+
+## Demo Limitations
+
+This is an MVP frontend prototype. It does not yet include:
+
+- Real user accounts
+- A production AI model connection
+- Cloud progress synchronization
+- Teacher or administrator dashboards
+- Server-side quiz analytics
+- Offline video downloads
 
 ## Contributors
 
